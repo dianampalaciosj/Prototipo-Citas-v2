@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Mi Perfil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío - Datos simulados
+  </div>
+
+  <div class="app-layout">
+
+    <!--BARRA LATERAL-->
+
+    <nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">🏥</div>
+    <div class="sidebar-logo-text">
+      <strong>SaludCitas</strong>
+      <span>Puerto Berrío</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <a href="dashboard.html" class="nav-item">
+      <span>📊</span> Inicio
+    </a>
+    <a href="solicitar-cita.html" class="nav-item">
+      <span>➕</span> Solicitar cita
+    </a>
+    <a href="notificaciones.html" class="nav-item">
+      <span>🔔</span> Notificaciones
+      <span class="nav-badge">2</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+      <span>👤</span> Mi perfil
+    </a>
+    <div class="nav-label">Mi salud</div>
+    <a href="panel-IA.html" class="nav-item">
+      <span>🤖</span> IA
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">RP</div>
+    <div class="user-info">
+      <strong>Raul Perea</strong>
+      <span>Paciente</span>
+    </div>
+    <a href="index.html">
+      <button class="btn-salir" title="Cerrar sesión">↩ Salir</button>
+    </a>
+  </div>
+</nav>
+
+    <!--CONTENIDO-->
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h2>Mi perfil 👤</h2>
+        <p>Gestiona tu información personal y preferencias</p>
+      </div>
+
+    <!--Tarjeta deL perfil-->
+
+      <div class="section-card" style="margin-bottom:20px;">
+        <div class="perfil-header">
+          <div class="perfil-avatar">RP</div>
+          <div class="perfil-nombre">
+            <strong>Raul Perea</strong>
+            <span>raul.perea@gmail.com</span>
+            <span style="margin-top:4px;">
+              <span class="badge badge-azul">Paciente activo</span>
+            </span>
+          </div>
+          <a href="#" style="margin-left:auto;">
+            <button class="btn btn-outline btn-sm">Editar ✏️</button>
+          </a>
+        </div>
+      </div>
+
+    <!--Información personal-->
+
+      <div class="section-card" style="margin-bottom:20px;">
+        <div class="section-card-header">
+          <h3>📋 Información personal</h3>
+        </div>
+        <div style="padding:0 20px;">
+          <div class="detalle-fila">
+            <span class="llave">Nombre completo</span>
+            <span class="valor">Raul Andrés Perea Gómez</span>
+          </div>
+          <div class="detalle-fila">
+            <span class="llave">Número de documento</span>
+            <span class="valor">1023456789</span>
+          </div>
+          <div class="detalle-fila">
+            <span class="llave">Fecha de nacimiento</span>
+            <span class="valor">15 de marzo de 1990</span>
+          </div>
+          <div class="detalle-fila">
+            <span class="llave">Tipo de sangre</span>
+            <span class="valor">O+</span>
+          </div>
+          <div class="detalle-fila">
+            <span class="llave">EPS</span>
+            <span class="valor">Famisanar</span>
+          </div>
+        </div>
+      </div>
+
+    <!-- Opciones del perfil-->
+
+      <div class="section-card" style="margin-bottom:20px;">
+        <div class="section-card-header">
+          <h3>⚙️ Configuración</h3>
+        </div>
+
+        <a href="#" class="perfil-opcion">
+          <div class="perfil-opcion-icono">👤</div>
+          <div class="perfil-opcion-texto">
+            <strong>Información personal</strong>
+            <span>Actualiza tus datos personales y de contacto</span>
+          </div>
+          <span class="perfil-opcion-flecha">›</span>
+        </a>
+
+        <a href="#" class="perfil-opcion">
+          <div class="perfil-opcion-icono">📞</div>
+          <div class="perfil-opcion-texto">
+            <strong>Datos de contacto</strong>
+            <span>Teléfono: 310 456 7890 · Email: raul.perea@gmail.com</span>
+          </div>
+          <span class="perfil-opcion-flecha">›</span>
+        </a>
+
+        <a href="#" class="perfil-opcion">
+          <div class="perfil-opcion-icono">🔒</div>
+          <div class="perfil-opcion-texto">
+            <strong>Cambiar contraseña</strong>
+            <span>Actualiza tu contraseña de acceso al sistema</span>
+          </div>
+          <span class="perfil-opcion-flecha">›</span>
+        </a>
+
+        <a href="#" class="perfil-opcion">
+          <div class="perfil-opcion-icono">🔔</div>
+          <div class="perfil-opcion-texto">
+            <strong>Preferencias de notificación</strong>
+            <span>Canal activo: WhatsApp + SMS + Email</span>
+          </div>
+          <span class="perfil-opcion-flecha">›</span>
+        </a>
+
+        <a href="#" class="perfil-opcion">
+          <div class="perfil-opcion-icono">🏥</div>
+          <div class="perfil-opcion-texto">
+            <strong>Centro de salud</strong>
+            <span>Centro de Salud Municipal · Puerto Berrío</span>
+          </div>
+          <span class="perfil-opcion-flecha">›</span>
+        </a>
+
+      </div>
+
+    <!--Resumen de citas-->
+
+      <div class="section-card" style="margin-bottom:20px;">
+        <div class="section-card-header">
+          <h3>📅 Resumen de Mis Citas</h3>
+        </div>
+        <div class="metric-grid" style="padding:16px 20px; margin-bottom:0;">
+          <div class="metric-card mc-azul">
+            <div class="mc-label">Próximas</div>
+            <div class="mc-valor" style="color:var(--azul)">2</div>
+            <div class="mc-sub">Citas agendadas</div>
+          </div>
+          <div class="metric-card mc-verde">
+            <div class="mc-label">Completadas</div>
+            <div class="mc-valor" style="color:var(--verde)">8</div>
+            <div class="mc-sub">Historial total</div>
+          </div>
+          <div class="metric-card mc-rojo">
+            <div class="mc-label">Canceladas</div>
+            <div class="mc-valor" style="color:var(--rojo)">1</div>
+            <div class="mc-sub">Este año</div>
+          </div>
+        </div>
+      </div>
+
+      <!--Nota ética-->
+       
+      <div class="etica-box">
+        <strong>🔒 Protección de tus datos personales</strong>
+         Tu información personal y médica es tratada de manera confidencial y
+         segura, conforme a la Ley 1581 de 2012 de protección de datos
+         personales en Colombia. Los datos registrados en la plataforma son
+         utilizados únicamente para fines relacionados con la atención en salud
+         y la gestión administrativa autorizada. En ningún caso serán
+         compartidos con terceros sin tu consentimiento, salvo
+         requerimiento legal. Como titular de la información, tienes derecho a
+         consultar, actualizar, rectificar o solicitar la eliminación de tus
+         datos en cualquier momento.
+      </div>
+
+      <!--Cerrar sesión-->
+       
+      <div style="margin-top:16px; text-align:center;">
+        <a href="index.html">
+          <button class="btn btn-rojo" style="padding:10px 28px;">
+            Cerrar sesión
+          </button>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Notificaciones</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío - Datos simulados
+  </div>
+
+  <div class="app-layout">
+
+  <!--BARRA LATERAL-->
+
+    <nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">🏥</div>
+    <div class="sidebar-logo-text">
+      <strong>SaludCitas</strong>
+      <span>Puerto Berrío</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <a href="dashboard.html" class="nav-item">
+      <span>📊</span> Inicio
+    </a>
+    <a href="solicitar-cita.html" class="nav-item">
+      <span>➕</span> Solicitar cita
+    </a>
+    <a href="notificaciones.html" class="nav-item">
+      <span>🔔</span> Notificaciones
+      <span class="nav-badge">2</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+      <span>👤</span> Mi perfil
+    </a>
+    <div class="nav-label">Mi salud</div>
+    <a href="panel-IA.html" class="nav-item">
+      <span>🤖</span> IA
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">RP</div>
+    <div class="user-info">
+      <strong>Raul Perea</strong>
+      <span>Paciente</span>
+    </div>
+    <a href="index.html">
+      <button class="btn-salir" title="Cerrar sesión">↩ Salir</button>
+    </a>
+  </div>
+</nav>
+
+    <!--CONTENIDO-->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h2>Centro de notificaciones 🔔</h2>
+        <p>Mensajes enviados automáticamente por el sistema</p>
+      </div>
+
+    <!-- Pestañas de TODAS/NO LEIDAS-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Mis notificaciones</h3>
+          <span class="badge badge-azul">2 no leídas</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn activo" onclick="mostrarTab('todas', this)">
+            🔔 Todas
+          </button>
+          <button class="tab-btn" onclick="mostrarTab('noleidas', this)">
+            ● No leídas (2)
+          </button>
+        </div>
+
+      <!--Todas-->
+         
+        <div id="tab-todas" class="tab-content activo">
+
+          <!--Recordatorio de cita-->
+
+          <div class="notif-item">
+            <div class="notif-item-icono azul">🔔</div>
+            <div class="notif-item-texto">
+              <strong>Recordatorio de cita</strong>
+              <p>Tu cita con el Dr. García es mañana a las 9:00 AM</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 1h</div>
+            <div class="punto-no-leido"></div>
+          </div>
+
+          <!--Confirmación de cita-->
+
+          <div class="notif-item">
+            <div class="notif-item-icono verde">✅</div>
+            <div class="notif-item-texto">
+              <strong>Confirmación de cita</strong>
+              <p>Tu cita ha sido confirmada exitosamente · CIT-2026-0412-1030</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 2d</div>
+            <div class="punto-no-leido"></div>
+          </div>
+
+          <!--Cambio de horario-->
+
+          <div class="notif-item">
+            <div class="notif-item-icono naranja">🔄</div>
+            <div class="notif-item-texto">
+              <strong>Cambio de horario</strong>
+              <p>Tu cita del 15 de abril fue reprogramada a las 11:30 AM</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 3d</div>
+          </div>
+
+          <!--Promoción de salud-->
+
+          <div class="notif-item">
+            <div class="notif-item-icono verde">📢</div>
+            <div class="notif-item-texto">
+              <strong>Campaña de vacunación</strong>
+              <p>Jornada de vacunación disponible. Conoce más en el centro de salud.</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 6d</div>
+          </div>
+
+        </div>
+
+      <!--No leídas -->
+
+        <div id="tab-noleidas" class="tab-content">
+
+          <div class="notif-item">
+            <div class="notif-item-icono azul">🔔</div>
+            <div class="notif-item-texto">
+              <strong>Recordatorio de cita</strong>
+              <p>Tu cita con el Dr. García es mañana a las 9:00 AM</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 1h</div>
+            <div class="punto-no-leido"></div>
+          </div>
+
+          <div class="notif-item">
+            <div class="notif-item-icono verde">✅</div>
+            <div class="notif-item-texto">
+              <strong>Confirmación de cita</strong>
+              <p>Tu cita ha sido confirmada exitosamente · CIT-2026-0412-1030</p>
+            </div>
+            <div class="notif-item-tiempo">Hace 2d</div>
+            <div class="punto-no-leido"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!--Mensajes enviados por los canales-->
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Mensajes enviados por canal</h3>
+        </div>
+
+        <!--WhatsApp-->
+
+        <div class="notif-card notif-whatsapp" style="margin:16px 16px 12px;">
+          <div class="notif-header">
+            💬 WhatsApp — Recordatorio enviado
+            <span class="badge badge-verde" style="margin-left:auto;">Entregado ✓✓</span>
+          </div>
+          <div class="notif-cuerpo">
+            <div class="notif-burbuja">
+              <strong style="color:var(--azul);">
+                SaludCitas - Centro de Salud Puerto Berrío
+              </strong>
+              <br><br>
+              Hola <strong>Raul</strong>, le recordamos que tiene una cita médica
+              mañana <strong>15/05/2026 a las 9:00 AM</strong> con el
+              <strong>Dr. García</strong> en el Centro de Salud Municipal.
+              <br><br>
+              Para gestionar su cita responda:<br>
+              ✅ <strong>SI</strong> — Confirmar asistencia<br>
+              ❌ <strong>NO</strong> — Cancelar cita<br>
+              🔄 <strong>CAMBIAR</strong> — Reprogramar cita
+              <div class="notif-hora">
+                11/05/2026 · 8:00 AM
+                <span class="notif-estado"> · Entregado ✓✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--SMS-->
+        <div class="notif-card notif-sms" style="margin:0 16px 12px;">
+          <div class="notif-header">
+            SMS — Recordatorio enviado
+            <span class="badge badge-azul" style="margin-left:auto;">Enviado ✓</span>
+          </div>
+          <div class="notif-cuerpo">
+            <div class="notif-burbuja">
+              SALUDCITAS: Recuerda tu cita mañana 15/05/26 a las 9:00 AM
+              con el Dr. Garcia en Centro de Salud Municipal Puerto Berrio.
+              Confirma respondiendo SI o cancela con NO.
+              Cod: CIT-2026-0412-1030
+              <div class="notif-hora">
+                11/05/2026 · 8:02 AM
+                <span class="notif-estado"> · Enviado ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--Correo electronico-->
+
+        <div class="notif-card notif-email" style="margin:0 16px 16px;">
+          <div class="notif-header">
+            📧 Email — Confirmación de registro
+            <span class="badge badge-naranja" style="margin-left:auto;">Entregado ✓</span>
+          </div>
+          <div class="notif-cuerpo">
+            <div class="notif-burbuja">
+              <strong>
+                Asunto: Confirmación de su cita médica — SaludCitas
+              </strong>
+              <br><br>
+              Estimado <strong>Raul Perea</strong>,
+              <br><br>
+              Su cita ha sido registrada exitosamente:<br><br>
+              · Código: CIT-2026-0412-1030<br>
+              · Especialidad: Medicina General<br>
+              · Médico: Dr. García<br>
+              · Fecha: 15 de mayo de 2026 · 9:00 AM<br>
+              · Lugar: Centro de Salud Municipal, Puerto Berrío<br>
+              · Dirección: Cra 10 # 15-20, Puerto Berrío
+              <br><br>
+              Si no puede asistir, cancele con al menos 2 horas de anticipación respondiendo este correo.
+              <div class="notif-hora">
+                10/05/2026 · 3:15 PM
+                <span class="notif-estado"> · Entregado ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    <!--Nota ética-->
+
+      <div class="etica-box">
+        <strong>🔒 Privacidad y protección de datos</strong>
+        Las notificaciones son enviadas únicamente al número y correo
+        registrado por el paciente. El sistema no comparte datos personales
+        con terceros. Todos los mensajes están cifrados
+        conforme a los principios éticos del sistema y la normativa
+        colombiana de protección de datos (Ley 1581 de 2012)
+      </div>
+
+    <!--Botones -->
+
+      <div style="margin-top:8px; display:flex; gap:10px;">
+        <a href="dashboard.html">
+          <button class="btn btn-outline">Volver al inicio</button>
+        </a>
+        <a href="panel-IA.html">
+          <button class="btn btn-azul">Ver IA</button>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function mostrarTab(tab, btn) {
+      document.querySelectorAll('.tab-content').forEach(function(t) {
+        t.classList.remove('activo');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('activo');
+      });
+      document.getElementById('tab-' + tab).classList.add('activo');
+      btn.classList.add('activo');
+    }
+  </script>
+
+</body>
+</html>

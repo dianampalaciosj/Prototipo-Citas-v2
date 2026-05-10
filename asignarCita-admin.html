@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Asignar Cita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío · Datos simulados
+  </div>
+
+  <!--Cabecera-->
+
+  <div class="admin-header">
+    <div class="admin-header-logo">
+      <div class="admin-header-logo-icon">🏥</div>
+      <div>
+        <strong>SaludCitas — Panel Administrativo</strong>
+        <span>Laura Rodríguez - Administradora</span>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <a href="admin.html" class="admin-tab">
+        📊 Dashboard
+      </a>
+      <a href="admin.html" class="admin-tab">
+        📅 Todas las Citas
+      </a>
+      <a href="admin.html" class="admin-tab activo">
+        👥 Gestionar Citas
+      </a>
+      <a href="ia-admin.html" class="admin-tab">
+        🤖 Análisis IA
+      </a>
+    </div>
+
+    <div class="admin-header-user">
+      <span>Laura Rodríguez</span>
+      <a href="index.html">
+        <button class="btn btn-outline btn-sm">↩ Salir</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+
+  <div style="padding:28px 32px; max-width:1000px;">
+
+    <div class="page-header">
+      <h2>➕ Asignar nueva cita</h2>
+      <p>Complete el formulario para registrar una cita médica a un paciente</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>Datos de la cita</h3>
+      </div>
+
+      <!--Barra del progreso-->
+
+      <div class="progress-bar">
+        <div class="progress-step activo">
+          <div class="progress-step-num">1</div>
+          <div class="progress-step-label">Datos del paciente</div>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+          <div class="progress-step-num">2</div>
+          <div class="progress-step-label">Selección de hora</div>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+          <div class="progress-step-num">3</div>
+          <div class="progress-step-label">Confirmación</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <!--Datos del paciente, exclusivos del admin -->
+
+        <div class="form-group span2" style="background:var(--verde-admin-claro); border-radius:8px; padding:14px; margin-bottom:4px;">
+          <div style="font-size:12px; font-weight:600; color:var(--verde-admin); margin-bottom:10px;">
+            👤 Datos del paciente
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>Nombre completo del paciente</label>
+              <input type="text" id="nombre-paciente" placeholder="Ej: María López">
+            </div>
+            <div class="form-group">
+              <label>Número de documento</label>
+              <input type="text" id="documento-paciente" placeholder="Ej: 1045678902">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de consulta</label>
+          <select id="tipo-consulta">
+            <option value="">Selecciona la especialidad</option>
+            <option>Medicina general</option>
+            <option>Odontología</option>
+            <option>Ortopedia</option>
+            <option>Pediatría</option>
+            <option>Ginecología</option>
+            <option>Cardiología</option>
+            <option>Urgencias</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Médico disponible</label>
+          <select id="medico">
+            <option value="">Selecciona el médico</option>
+            <option>Dr. García — Medicina General</option>
+            <option>Dra. Ospina — Odontología</option>
+            <option>Dra. Murillo — Ortopedia</option>
+            <option>Dr. López — Pediatría</option>
+            <option>Dr. Palacios — Ginecología</option>
+            <option>Dra. Torres — Cardiología</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de la cita</label>
+          <input type="date" id="fecha" value="2026-05-12">
+        </div>
+
+        <div class="form-group">
+          <label>Hora disponible</label>
+          <select id="hora">
+            <option value="">Selecciona la hora</option>
+            <option>8:00 AM</option>
+            <option selected>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Prioridad del paciente</label>
+          <select>
+            <option>Regular</option>
+            <option>Urgente</option>
+            <option>Prioritario (adulto mayor)</option>
+            <option>Remisión médica</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Canal de notificación al paciente</label>
+          <select>
+            <option>WhatsApp + SMS</option>
+            <option>Solo SMS</option>
+            <option>Solo Email</option>
+            <option>Notificación presencial</option>
+          </select>
+        </div>
+
+        <div class="form-group span2">
+          <label>Motivo o diagnóstico previo</label>
+          <textarea
+            id="motivo"
+            placeholder="Describa el motivo de la consulta o diagnóstico previo del paciente">
+          </textarea>
+        </div>
+
+      </div>
+
+      <!--Aviso IA para el admin-->
+
+      <div class="ia-aviso" style="background:var(--verde-admin-claro); border-color:var(--verde-admin-medio);">
+        <div class="ia-icono">🤖</div>
+        <div class="ia-texto">
+          <strong style="color:var(--verde-admin);">Asistente IA — Recomendación para este paciente</strong>
+          <p>
+            Analizando disponibilidad y datos históricos...<br>
+            <strong>Horario óptimo sugerido: 9:00 AM</strong>
+            (mayor tasa de asistencia registrada).<br>
+            Capacidad disponible del médico: <strong>67%</strong>.
+            <a href="ia-admin.html" style="color:var(--verde-admin);">
+              Ver análisis completo
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!--Mensaje error-->
+
+      <div id="error-form" style="
+        display:none;
+        margin: 0 20px 12px;
+        background: var(--rojo-claro);
+        color: var(--rojo);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        border: 1px solid var(--rojo);
+      ">
+        ⚠️ Por favor completa todos los campos del paciente antes de continuar.
+      </div>
+
+      <!-- Botones-->
+
+      <div style="padding:16px 20px; display:flex; gap:10px; border-top:1px solid var(--gris-borde);">
+        <button class="btn btn-admin" onclick="validarFormularioAdmin()">
+          Asignar cita al paciente
+        </button>
+        <a href="admin.html">
+          <button class="btn btn-outline">Cancelar</button>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- La confirmación-->
+
+    <div id="confirmacion-admin" style="display:none;">
+      <div class="section-card">
+        <div style="padding:40px 24px; text-align:center;">
+          <div style="font-size:48px; margin-bottom:12px;">✅</div>
+          <h2 style="color:var(--verde-admin); margin-bottom:6px;">
+            ¡Cita Asignada con Éxito!
+          </h2>
+          <p style="color:var(--gris-texto); font-size:13px; margin-bottom:20px;">
+            Hemos enviado la confirmación al contacto del paciente
+          </p>
+
+          <!-- Código generado -->
+
+          <div class="codigo-cita" style="border-color:var(--verde-admin); color:var(--verde-admin); background:var(--verde-admin-claro);">
+            CIT-2026-0512-0900
+          </div>
+
+          <div style="background:var(--verde-admin-claro); border-radius:10px; padding:16px; text-align:left; max-width:400px; margin:16px auto;">
+            <div class="detalle-fila">
+              <span class="llave">👤 Paciente</span>
+              <span class="valor" id="conf-nombre">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">🪪 Documento</span>
+              <span class="valor" id="conf-documento">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">🏥 Especialidad</span>
+              <span class="valor" id="conf-tipo">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">👨‍⚕️ Médico</span>
+              <span class="valor" id="conf-medico">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">📅 Fecha</span>
+              <span class="valor" id="conf-fecha">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">🕐 Hora</span>
+              <span class="valor" id="conf-hora">—</span>
+            </div>
+            <div class="detalle-fila">
+              <span class="llave">📍 Lugar</span>
+              <span class="valor">Centro de Salud Municipal - Puerto Berrío</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:center; margin-top:8px;">
+            <a href="admin.html">
+              <button class="btn btn-admin"> Volver al panel</button>
+            </a>
+            <a href="ia-admin.html">
+              <button class="btn btn-outline"> Ver análisis IA</button>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function validarFormularioAdmin() {
+      var nombre   = document.getElementById('nombre-paciente').value.trim();
+      var doc      = document.getElementById('documento-paciente').value.trim();
+      var tipo     = document.getElementById('tipo-consulta').value;
+      var medico   = document.getElementById('medico').value;
+      var fecha    = document.getElementById('fecha').value;
+      var hora     = document.getElementById('hora').value;
+      var motivo   = document.getElementById('motivo').value.trim();
+      var errorMsg = document.getElementById('error-form');
+
+      if (nombre==='' || doc==='' || tipo==='' || medico==='' || fecha==='' || hora==='' || motivo==='') {
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+
+      // Llenar datos en la confirmación
+      document.getElementById('conf-nombre').textContent    = nombre;
+      document.getElementById('conf-documento').textContent = doc;
+      document.getElementById('conf-tipo').textContent      = tipo;
+      document.getElementById('conf-medico').textContent    = medico;
+      document.getElementById('conf-fecha').textContent     = fecha;
+      document.getElementById('conf-hora').textContent      = hora;
+
+      // Mostrar confirmación
+      document.querySelector('.section-card').style.display = 'none';
+      document.getElementById('confirmacion-admin').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

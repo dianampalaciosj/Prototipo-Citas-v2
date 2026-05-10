@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Panel Administrativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío - Datos simulados
+  </div>
+
+  <!--CABECERA ADMIN-->
+
+  <div class="admin-header">
+    <div class="admin-header-logo">
+      <div class="admin-header-logo-icon">🏥</div>
+      <div>
+        <strong>SaludCitas — Panel Administrativo</strong>
+        <span>Laura Rodríguez · Administradora</span>
+      </div>
+    </div>
+
+    <!--navegación-->
+
+    <div class="admin-tabs">
+      <a href="#" class="admin-tab activo" onclick="mostrarSeccion('dashboard', this); return false;">
+        📊 Dashboard
+      </a>
+      <a href="#" class="admin-tab" onclick="mostrarSeccion('todas-citas', this); return false;">
+        📅 Todas las Citas
+      </a>
+      <a href="#" class="admin-tab" onclick="mostrarSeccion('gestionar', this); return false;">
+        👥 Gestionar Citas
+      </a>
+      <a href="ia-admin.html" class="admin-tab">
+        🤖 Análisis IA
+      </a>
+    </div>
+
+    <div class="admin-header-user">
+      <span>Laura Rodríguez</span>
+      <a href="index.html">
+        <button class="btn btn-outline btn-sm">↩ Salir</button>
+      </a>
+    </div>
+  </div>
+
+  <!--CONTENIDO ADMIN-->
+
+  <div style="padding: 28px 32px; max-width:1200px;">
+
+    
+    <!--SECCIÓN DASHBOARD-->
+    
+    <div id="sec-dashboard">
+
+      <div class="page-header">
+        <h2>Panel de Control</h2>
+        <p>Centro de Salud Municipal de Puerto Berrío · Martes, 12 de mayo de 2026</p>
+      </div>
+
+    <!--Métricas -->
+
+      <div class="metric-grid">
+        <div class="metric-card mc-azul">
+          <div class="mc-label">Citas de hoy</div>
+          <div class="mc-valor" style="color:var(--azul)">18</div>
+          <div class="mc-sub">Total programadas</div>
+        </div>
+        <div class="metric-card mc-verde">
+          <div class="mc-label">Próximas citas</div>
+          <div class="mc-valor" style="color:var(--verde)">13</div>
+          <div class="mc-sub">Confirmadas</div>
+        </div>
+        <div class="metric-card" style="border-left:3px solid var(--verde-admin);">
+          <div class="mc-label">Médicos activos</div>
+          <div class="mc-valor" style="color:var(--verde-admin)">4</div>
+          <div class="mc-sub">Disponibles hoy</div>
+        </div>
+        <div class="metric-card mc-rojo">
+          <div class="mc-label">Riesgos IA</div>
+          <div class="mc-valor" style="color:var(--rojo)">2</div>
+          <div class="mc-sub">
+            <a href="ia-admin.html" style="color:var(--rojo); font-size:11px;">Ver detalles</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque IA Verde-->
+       
+      <div class="ia-admin-bloque">
+        <div class="ia-admin-titulo">
+          📈 Predicciones IA — Motor Inteligente
+        </div>
+        <div class="ia-admin-stats">
+          <div class="ia-admin-stat">
+            <div class="stat-label">Probabilidad de ausencias hoy</div>
+            <div class="stat-valor">15%</div>
+            <div class="stat-sub">Basado en historial de pacientes</div>
+          </div>
+          <div class="ia-admin-stat">
+            <div class="stat-label">Horario óptimo sugerido</div>
+            <div class="stat-valor">09:00 – 11:00</div>
+            <div class="stat-sub">Mayor tasa de asistencia</div>
+          </div>
+          <div class="ia-admin-stat">
+            <div class="stat-label">Capacidad disponible</div>
+            <div class="stat-valor">68%</div>
+            <div class="stat-sub">Optimización recomendada</div>
+          </div>
+        </div>
+      </div>
+
+      <!--Citas de hoy-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Citas de hoy — 12/05/2026</h3>
+          <a href="asignarCita-admin.html">
+            <button class="btn btn-admin btn-sm">+ Asignar cita</button>
+          </a>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>María López</strong>
+            <span>Dr. García · Medicina General</span>
+          </div>
+          <span class="cita-item-hora">8:00</span>
+          <span class="badge badge-rojo"> Alto riesgo</span>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>Raul Perea</strong>
+            <span>Dr. García · Medicina General</span>
+          </div>
+          <span class="cita-item-hora">9:00</span>
+          <span class="badge badge-verde">Confirmada</span>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>Carlos Ruiz</strong>
+            <span>Dra. Ospina · Odontología</span>
+          </div>
+          <span class="cita-item-hora">10:00</span>
+          <span class="badge badge-verde">Confirmada</span>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>Lucía Herrera</strong>
+            <span>Dr. López · Pediatría</span>
+          </div>
+          <span class="cita-item-hora">11:00</span>
+          <span class="badge badge-verde">Confirmada</span>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>Pedro Morales</strong>
+            <span>Dr. García · Medicina General</span>
+          </div>
+          <span class="cita-item-hora">2:00</span>
+          <span class="badge badge-rojo"> Alto riesgo</span>
+        </div>
+
+        <div class="cita-item-admin">
+          <div class="cita-item-info">
+            <strong>Sandra Gómez</strong>
+            <span>Dra. Torres · Ginecología</span>
+          </div>
+          <span class="cita-item-hora">3:00</span>
+          <span class="badge badge-verde">Confirmada</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN: TODAS LAS CITAS-->
+    
+    <div id="sec-todas-citas" style="display:none;">
+
+      <div class="page-header">
+        <h2>Todas las Citas</h2>
+        <p>Registro completo de citas del sistema</p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Listado de citas</h3>
+          <a href="asignarCita-admin.html">
+            <button class="btn btn-admin btn-sm">+ Asignar cita</button>
+          </a>
+        </div>
+        <table class="tabla tabla-admin">
+          <thead>
+            <tr>
+              <th>Paciente</th>
+              <th>Médico</th>
+              <th>Especialidad</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Riesgo IA</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>María López</td>
+              <td>Dr. García</td>
+              <td>Medicina General</td>
+              <td>09 may</td>
+              <td>8:00</td>
+              <td><span class="badge badge-rojo">Alto 78%</span></td>
+              <td><span class="badge badge-naranja">Programada</span></td>
+            </tr>
+            <tr>
+              <td>Raul Perea</td>
+              <td>Dr. García</td>
+              <td>Medicina General</td>
+              <td>09 may</td>
+              <td>9:00</td>
+              <td><span class="badge badge-verde">Bajo 18%</span></td>
+              <td><span class="badge badge-verde">Confirmada</span></td>
+            </tr>
+            <tr>
+              <td>Carlos Ruiz</td>
+              <td>Dra. Ospina</td>
+              <td>Odontología</td>
+              <td>09 may</td>
+              <td>10:00</td>
+              <td><span class="badge badge-verde">Bajo 15%</span></td>
+              <td><span class="badge badge-verde">Confirmada</span></td>
+            </tr>
+            <tr>
+              <td>Lucía Herrera</td>
+              <td>Dr. López</td>
+              <td>Pediatría</td>
+              <td>09 may</td>
+              <td>11:00</td>
+              <td><span class="badge badge-verde">Bajo 8%</span></td>
+              <td><span class="badge badge-verde">Confirmada</span></td>
+            </tr>
+            <tr>
+              <td>Pedro Morales</td>
+              <td>Dr. García</td>
+              <td>Medicina General</td>
+              <td>09 may</td>
+              <td>2:00</td>
+              <td><span class="badge badge-rojo">Alto 81%</span></td>
+              <td><span class="badge badge-naranja">Programada</span></td>
+            </tr>
+            <tr>
+              <td>Pedro Alfonzo</td>
+              <td>Dra. Ana García</td>
+              <td>Cardiología</td>
+              <td>28 abr</td>
+              <td>14:00</td>
+              <td><span class="badge badge-gris">—</span></td>
+              <td><span class="badge badge-gris">Completada</span></td>
+            </tr>
+            <tr>
+              <td>Lucia Martinez</td>
+              <td>Dra. María López</td>
+              <td>Pediatría</td>
+              <td>28 abr</td>
+              <td>11:00</td>
+              <td><span class="badge badge-gris">—</span></td>
+              <td><span class="badge badge-gris">Completada</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- SECCIÓN GESTIONAR CITAS-->
+  
+    <div id="sec-gestionar" style="display:none;">
+
+      <div class="page-header">
+        <h2>Gestionar y Reasignar Citas</h2>
+        <p>Selecciona una cita para reasignar</p>
+      </div>
+
+      <!--Lista de citas con riesgo-->
+
+      <div class="section-card" style="margin-bottom:20px;">
+        <div class="section-card-header">
+          <h3>Citas con alertas de riesgo</h3>
+        </div>
+
+        <!--Cita SLEC. 1-->
+
+        <div class="cita-item-admin" style="cursor:pointer; border-left:3px solid var(--rojo);"
+          onclick="mostrarReasignacion('maria')">
+          <div class="cita-item-info">
+            <strong>María López</strong>
+            <span>Dra. Ana García · Medicina General</span>
+            <span style="font-size:11px; color:var(--rojo);">12 de mayo a las 8:00</span>
+          </div>
+          <span class="badge badge-rojo">⚠ Alto riesgo 78%</span>
+        </div>
+
+        <!-- Cita SLEC. 2-->
+
+        <div class="cita-item-admin" style="cursor:pointer; border-left:3px solid var(--rojo);"
+          onclick="mostrarReasignacion('pedro')">
+          <div class="cita-item-info">
+            <strong>Pedro Morales</strong>
+            <span>Dr. García · Medicina General</span>
+            <span style="font-size:11px; color:var(--rojo);">13 de mayo a las 2:00</span>
+          </div>
+          <span class="badge badge-rojo">⚠ Alto riesgo 81%</span>
+        </div>
+
+        <!-- Cita sin riesgo -->
+        <div class="cita-item-admin" style="border-left:3px solid var(--verde);">
+          <div class="cita-item-info">
+            <strong>Lucía Herrera</strong>
+            <span>Dr. López · Pediatría</span>
+            <span style="font-size:11px; color:var(--verde);">12 de mayo a las 11:00</span>
+          </div>
+          <span class="badge badge-verde">Bajo riesgo 8%</span>
+        </div>
+
+      </div>
+
+      <!--Panel de reasignación -->
+
+      <div id="panel-reasignacion" style="display:none;">
+        <div class="section-card">
+          <div class="section-card-header">
+            <h3> Reasignar cita</h3>
+          </div>
+          <div style="padding:20px;">
+
+            <!--Info del paciente-->
+
+            <div style="background:var(--gris-fondo); border-radius:8px; padding:14px; margin-bottom:20px;">
+              <div style="font-size:12px; color:var(--gris-texto); margin-bottom:6px;">
+                Información del paciente y médico
+              </div>
+              <div id="info-paciente" style="font-size:13px;"></div>
+            </div>
+
+            <!--Nueva fecha-->
+
+            <div class="form-group" style="margin-bottom:16px;">
+              <label>Nueva fecha</label>
+              <input type="date" value="2026-05-12"
+                style="max-width:300px;">
+            </div>
+
+          <!--Slots de hora-->
+
+            <div class="form-group" style="margin-bottom:20px;">
+              <label>Selecciona la hora</label>
+              <div class="slots-hora">
+                <div class="slot" onclick="seleccionarSlot(this)">8:00</div>
+                <div class="slot seleccionado" onclick="seleccionarSlot(this)">9:00</div>
+                <div class="slot no-disponible">10:00</div>
+                <div class="slot" onclick="seleccionarSlot(this)">11:00</div>
+                <div class="slot" onclick="seleccionarSlot(this)">14:00</div>
+                <div class="slot" onclick="seleccionarSlot(this)">15:00</div>
+                <div class="slot no-disponible">16:00</div>
+                <div class="slot" onclick="seleccionarSlot(this)">17:00</div>
+              </div>
+              <p style="font-size:11px; color:var(--gris-texto); margin-top:6px;">
+                Los horarios tachados ya están ocupados
+              </p>
+            </div>
+
+          <!--Recomendación IA-->
+
+            <div class="ia-admin-bloque" style="margin-bottom:20px;">
+              <div class="ia-admin-titulo">
+                📈 Recomendación de la IA
+              </div>
+              <p style="font-size:12px; opacity:0.85; margin-bottom:10px;">
+                Basado en el análisis del historial del paciente y disponibilidad:
+              </p>
+              <div class="ia-admin-stats">
+                <div class="ia-admin-stat">
+                  <div class="stat-label">Horarios recomendados</div>
+                  <div class="stat-valor" style="font-size:15px;">9:00 - 11:00</div>
+                </div>
+                <div class="ia-admin-stat">
+                  <div class="stat-label">Menor probabilidad de ausencia</div>
+                  <div class="stat-valor" style="font-size:15px;">✓</div>
+                </div>
+                <div class="ia-admin-stat">
+                  <div class="stat-label">Mayor disponibilidad del médico</div>
+                  <div class="stat-valor" style="font-size:15px;">✓</div>
+                </div>
+              </div>
+            </div>
+
+          <!--Botones-->
+
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-admin" onclick="confirmarReasignacion()">
+                Confirmar reasignación
+              </button>
+              <button class="btn btn-outline"
+                onclick="document.getElementById('panel-reasignacion').style.display='none'">
+                Cancelar
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!--confirmación reasignación de cita-->
+
+      <div id="panel-confirmacion-admin" style="display:none;">
+        <div class="section-card">
+          <div style="padding:40px 24px; text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">✅</div>
+            <h2 style="color:var(--verde-admin); margin-bottom:6px;">
+              ¡Cita Agendada con Éxito!
+            </h2>
+            <p style="color:var(--gris-texto); font-size:13px; margin-bottom:20px;">
+              Hemos enviado la confirmación al WhatsApp del paciente
+            </p>
+            <div style="background:var(--verde-admin-claro); border-radius:10px; padding:16px; text-align:left; max-width:360px; margin:0 auto 20px;">
+              <div class="detalle-fila">
+                <span class="llave">Paciente</span>
+                <span class="valor" id="conf-paciente">María López</span>
+              </div>
+              <div class="detalle-fila">
+                <span class="llave">Médico</span>
+                <span class="valor">Dra. Ana García</span>
+              </div>
+              <div class="detalle-fila">
+                <span class="llave">Especialidad</span>
+                <span class="valor">Medicina General</span>
+              </div>
+              <div class="detalle-fila">
+                <span class="llave">Nueva fecha</span>
+                <span class="valor">13 de mayo, 2026</span>
+              </div>
+              <div class="detalle-fila">
+                <span class="llave">Hora</span>
+                <span class="valor">9:00</span>
+              </div>
+            </div>
+            <button class="btn btn-admin"
+              onclick="volverDashboard()">
+              Volver al Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function mostrarSeccion(seccion, tab) {
+      //Ocultar todas las secciones
+      document.getElementById('sec-dashboard').style.display = 'none';
+      document.getElementById('sec-todas-citas').style.display = 'none';
+      document.getElementById('sec-gestionar').style.display = 'none';
+
+      // Desactivar todos los tabs
+      document.querySelectorAll('.admin-tab').forEach(function(t) {
+        t.classList.remove('activo');
+      });
+
+      //Mostrar la sección seleccionada
+      document.getElementById('sec-' + seccion).style.display = 'block';
+      tab.classList.add('activo');
+    }
+
+    function mostrarReasignacion(paciente) {
+      var info = document.getElementById('info-paciente');
+      var conf = document.getElementById('conf-paciente');
+
+      if (paciente === 'maria') {
+        info.innerHTML = '<strong>Paciente:</strong> María López<br><strong>Médico:</strong> Dr. Ana García<br><strong>Especialidad:</strong> Medicina General<br><strong>Cita actual:</strong> 09 de mayo a las 8:00';
+        conf.textContent = 'María López';
+      } else {
+        info.innerHTML = '<strong>Paciente:</strong> Pedro Morales<br><strong>Médico:</strong> Dr. García<br><strong>Especialidad:</strong> Medicina General<br><strong>Cita actual:</strong> 09 de mayo a las 2:00';
+        conf.textContent = 'Pedro Morales';
+      }
+
+      document.getElementById('panel-reasignacion').style.display = 'block';
+      document.getElementById('panel-confirmacion-admin').style.display = 'none';
+      document.getElementById('panel-reasignacion').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function seleccionarSlot(slot) {
+      if (slot.classList.contains('no-disponible')) return;
+      document.querySelectorAll('.slot').forEach(function(s) {
+        s.classList.remove('seleccionado');
+      });
+      slot.classList.add('seleccionado');
+    }
+
+    function confirmarReasignacion() {
+      document.getElementById('panel-reasignacion').style.display = 'none';
+      document.getElementById('panel-confirmacion-admin').style.display = 'block';
+      document.getElementById('panel-confirmacion-admin').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function volverDashboard() {
+      document.getElementById('panel-confirmacion-admin').style.display = 'none';
+      mostrarSeccion('dashboard', document.querySelector('.admin-tab'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

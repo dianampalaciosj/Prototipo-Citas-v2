@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Acceso Paciente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío
+  </div>
+
+  <!--Login Paciente-->
+
+  <div class="login-pantalla">
+    <div class="login-card">
+
+    <!--Botón de volver-->
+
+      <a href="index.html" class="btn-volver">← Volver</a>
+
+      <!--Logo-->
+      <div class="login-logo">
+        <div class="login-logo-icon">🏥</div>
+        <div>
+          <h1>SaludCitas</h1>
+          <p>Centro de Salud Municipal - Puerto Berrío</p>
+        </div>
+      </div>
+
+    <!--Título-->
+
+      <h2>👤 Acceso Pacientes</h2>
+      <p class="login-subtitulo">Ingresa tus credenciales para continuar</p>
+
+    <!--Campos-->
+      
+      <div class="campo">
+        <label>Número de documento</label>
+        <input type="text" id="documento" placeholder="Ej: 1023456789">
+      </div>
+
+      <div class="campo">
+        <label>Contraseña</label>
+        <input type="password" id="password" placeholder="••••••••">
+      </div>
+
+    <!--Mensaje de error-->
+      <div id="error-msg" style="
+        display: none;
+        background: var(--rojo-claro);
+        color: var(--rojo);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 12px;
+        border: 1px solid var(--rojo);
+      ">
+        ⚠️ Por favor completa todos los campos para continuar.
+      </div>
+
+    <!--Botón-->
+      <button class="btn-primario" onclick="validarLogin()">
+        Ingresar al sistema
+      </button>
+
+    <!--Datos de prueba-->
+
+      <div style="
+        margin-top: 16px;
+        background: var(--azul-claro);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 11px;
+        color: var(--azul);
+        border: 1px solid var(--azul-medio);
+      ">
+        <strong>Datos de prueba (simulados):</strong><br>
+        Documento: <strong>1023456789</strong> · Contraseña: <strong>paciente123</strong>
+      </div>
+
+      <p class="login-footer">
+        Prototipo - Los datos son simulados<br>
+        Proyecto de Ingeniería I · UNAD 2026
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    function validarLogin() {
+      var doc = document.getElementById('documento').value.trim();
+      var pass = document.getElementById('password').value.trim();
+      var errorMsg = document.getElementById('error-msg');
+
+    // Validación: campos vacíos
+
+      if (doc === '' || pass === '') {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = '⚠️ Por favor completa todos los campos para continuar.';
+        return;
+      }
+
+    //Validación de credenciales
+
+      if (doc === '1023456789' && pass === 'paciente123') {
+        errorMsg.style.display = 'none';
+        window.location.href = 'dashboard.html';
+      } else {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = '❌ Documento o contraseña incorrectos. Usa los datos de prueba.';
+      }
+    }
+
+    // Esto permite presionar Enter para ingresar
+
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') validarLogin();
+    });
+  </script>
+
+</body>
+</html>

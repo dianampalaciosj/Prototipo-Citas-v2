@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Acceso Administrativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío
+  </div>
+
+  <!--Login-->
+
+  <div class="login-pantalla admin-bg">
+    <div class="login-card">
+
+      <!--Botón volver-->
+      <a href="index.html" class="btn-volver admin">Volver</a>
+
+      <!--Logo-->
+
+      <div class="login-logo">
+        <div class="login-logo-icon admin">🏥</div>
+        <div>
+          <h1 class="admin">SaludCitas</h1>
+          <p>Panel Administrativo · Puerto Berrío</p>
+        </div>
+      </div>
+
+      <!--Título-->
+
+      <h2>🏢 Acceso Administrador</h2>
+      <p class="login-subtitulo">Ingresa tus credenciales</p>
+
+      <!--Campos-->
+      <div class="campo">
+        <label>Correo Eléctronico</label>
+        <input
+          type="email"
+          id="correo"
+          class="admin-focus"
+          placeholder="admin@saludcitas.gov.co">
+      </div>
+
+      <div class="campo">
+        <label>Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          class="admin-focus"
+          placeholder="••••••••">
+      </div>
+
+      <!--Mensaje de error-->
+
+      <div id="error-msg" style="
+        display: none;
+        background: var(--rojo-claro);
+        color: var(--rojo);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 12px;
+        border: 1px solid var(--rojo);
+      ">
+        Por favor completa todos los campos para continuar.
+      </div>
+
+      <!--Botón-->
+
+      <button class="btn-primario admin" onclick="validarLoginAdmin()">
+        Ingresar
+      </button>
+
+      <!--Datos de prueba-->
+
+      <div style="
+        margin-top: 16px;
+        background: var(--verde-admin-claro);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 11px;
+        color: var(--verde-admin);
+        border: 1px solid var(--verde-admin-medio);
+      ">
+        <strong>Datos (simulados):</strong><br>
+        Correo: <strong>admin@saludcitas.gov.co</strong><br>
+        Contraseña: <strong>admin2026</strong>
+      </div>
+
+      <!--Nota de seguridad-->
+      
+      <div style="
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: #F4F0F9;
+        border-radius: 8px;
+        font-size: 11px;
+        color: #3B2569;
+        border: 1px solid #C9B8E8;
+      ">
+        🔒  El acceso al panel administrativo está limitado exclusivamente al
+        personal autorizado del Centro de Salud Municipal de Puerto Berrío.
+        Todas las actividades y accesos realizados en la plataforma son
+        registrados y auditados conforme a la Ley 1581 de 2012 sobre protección de datos personales.
+      </div>
+
+      <p class="login-footer">
+        Prototipo - Los datos son simulados<br>
+        Proyecto de Ingeniería I · UNAD 2026
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    function validarLoginAdmin() {
+      var correo = document.getElementById('correo').value.trim();
+      var pass = document.getElementById('password').value.trim();
+      var errorMsg = document.getElementById('error-msg');
+
+    // Validación: campos vacíos
+
+      if (correo === '' || pass === '') {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = '⚠️ Por favor completa todos los campos para continuar.';
+        return;
+      }
+
+    //Validación de credenciales admin
+
+      if (correo === 'admin@saludcitas.gov.co' && pass === 'admin2026') {
+        errorMsg.style.display = 'none';
+        window.location.href = 'admin.html';
+      } else {
+        errorMsg.style.display = 'block';
+        errorMsg.textContent = '❌ Credenciales incorrectas. Usa los datos de prueba.';
+      }
+    }
+
+    //Permite presionar Enter para ingresar
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') validarLoginAdmin();
+    });
+  </script>
+
+</body>
+</html>

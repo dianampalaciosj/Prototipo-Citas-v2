@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Panel Paciente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío · Datos simulados
+  </div>
+
+  <div class="app-layout">
+
+    <!--BARRA LATERAL-->
+
+    <nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">🏥</div>
+    <div class="sidebar-logo-text">
+      <strong>SaludCitas</strong>
+      <span>Puerto Berrío</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <a href="dashboard.html" class="nav-item">
+      <span>📊</span> Inicio
+    </a>
+    <a href="SolicitarCita.html" class="nav-item">
+      <span>➕</span> Solicitar cita
+    </a>
+    <a href="notificaciones.html" class="nav-item">
+      <span>🔔</span> Notificaciones
+      <span class="nav-badge">2</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+      <span>👤</span> Mi perfil
+    </a>
+    <div class="nav-label">Mi salud</div>
+    <a href="panel-IA.html" class="nav-item">
+      <span>🤖</span> IA
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">RP</div>
+    <div class="user-info">
+      <strong>Raul Perea</strong>
+      <span>Paciente</span>
+    </div>
+    <a href="index.html">
+      <button class="btn-salir" title="Cerrar sesión">↩ Sarlir</button>
+    </a>
+  </div>
+</nav>
+
+  <!--CONTENIDO-->
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h2>Bienvenido, Raul 👋</h2>
+        <p>Centro de Salud Municipal de Puerto Berrío · Martes, 12 de mayo de 2026</p>
+      </div>
+
+    <!--Tarjeta IA-->
+
+      <div class="ia-dashboard-card">
+        <div class="ia-dashboard-icono">🤖</div>
+        <div class="ia-dashboard-info">
+          <strong>Asistente de Inteligencia Artificial</strong>
+          <p>Probabilidad de ausencias hoy: <strong>15%</strong> · Horario óptimo sugerido: <strong>9:00 AM – 11:00 AM</strong></p>
+          <p style="margin-top:4px;">Mayor tasa de asistencia registrada en ese horario según datos históricos.</p>
+        </div>
+        <div class="ia-dashboard-stat">
+          <span class="stat-num">15%</span>
+          <span class="stat-label">Riesgo global</span>
+        </div>
+      </div>
+
+    <!--Métricas-->
+      <div class="metric-grid">
+        <div class="metric-card mc-azul">
+          <div class="mc-label">Citas activas</div>
+          <div class="mc-valor" style="color:var(--azul)">2</div>
+          <div class="mc-sub">Próxima: 15 may - 9:00 AM</div>
+        </div>
+        <div class="metric-card mc-verde">
+          <div class="mc-label">Historial</div>
+          <div class="mc-valor" style="color:var(--verde)">8</div>
+          <div class="mc-sub">Citas anteriores</div>
+        </div>
+        <div class="metric-card mc-naranja">
+          <div class="mc-label">Pendientes</div>
+          <div class="mc-valor" style="color:var(--naranja)">1</div>
+          <div class="mc-sub">Requiere confirmación</div>
+        </div>
+        <div class="metric-card mc-rojo">
+          <div class="mc-label">Canceladas</div>
+          <div class="mc-valor" style="color:var(--rojo)">0</div>
+          <div class="mc-sub">Este mes</div>
+        </div>
+      </div>
+
+      <!--Acciones rápidas-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Acciones rápidas</h3>
+        </div>
+        <div class="acciones-grid">
+          <a href="SolicitarCita.html" class="accion-card">
+            <div class="accion-icono">📋</div>
+            <div class="accion-nombre">Solicitar cita</div>
+          </a>
+          <a href="notificaciones.html" class="accion-card">
+            <div class="accion-icono">🔔</div>
+            <div class="accion-nombre">Notificaciones</div>
+          </a>
+          <a href="panel-IA.html" class="accion-card">
+            <div class="accion-icono">🤖</div>
+            <div class="accion-nombre">Ver módulo IA</div>
+          </a>
+          <a href="perfil.html" class="accion-card">
+            <div class="accion-icono">👤</div>
+            <div class="accion-nombre">Mi perfil</div>
+          </a>
+        </div>
+      </div>
+
+      <!--citas con pestañas-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Mis citas</h3>
+          <a href="SolicitarCita.html">
+            <button class="btn btn-azul btn-sm">+ Nueva cita</button>
+          </a>
+        </div>
+
+      <!--Pestañas Próximas-Pasadas-->
+
+        <div class="tabs">
+          <button class="tab-btn activo" onclick="mostrarTab('proximas', this)">
+            📅 Próximas
+          </button>
+          <button class="tab-btn" onclick="mostrarTab('pasadas', this)">
+            🕐 Pasadas
+          </button>
+        </div>
+
+        <!--Tabla Próximas-->
+
+        <div id="tab-proximas" class="tab-content activo">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Especialidad</th>
+                <th>Médico</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>15/05/2026</td>
+                <td>9:00 AM</td>
+                <td>Medicina general</td>
+                <td>Dr. García</td>
+                <td><span class="badge badge-verde">Confirmada</span></td>
+                <td>
+                  <a href="confirmacion.html">
+                    <button class="btn btn-outline btn-sm">Ver detalle</button>
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>18/05/2026</td>
+                <td>2:30 PM</td>
+                <td>Odontología</td>
+                <td>Dra. Ospina</td>
+                <td><span class="badge badge-naranja">Pendiente</span></td>
+                <td>
+                  <button class="btn btn-outline btn-sm">Confirmar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      <!--Tabla Pasadas-->
+
+        <div id="tab-pasadas" class="tab-content">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Especialidad</th>
+                <th>Médico</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>15/04/2026</td>
+                <td>10:00 AM</td>
+                <td>Medicina general</td>
+                <td>Dr. García</td>
+                <td><span class="badge badge-gris">Completada</span></td>
+              </tr>
+              <tr>
+                <td>02/03/2026</td>
+                <td>8:00 AM</td>
+                <td>Odontología</td>
+                <td>Dra. Ospina</td>
+                <td><span class="badge badge-gris">Completada</span></td>
+              </tr>
+              <tr>
+                <td>10/01/2026</td>
+                <td>3:00 PM</td>
+                <td>Pediatría</td>
+                <td>Dr. López</td>
+                <td><span class="badge badge-rojo">Cancelada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function mostrarTab(tab, btn) {
+      //Ocultar todos los tab 
+      document.querySelectorAll('.tab-content').forEach(function(t) {
+        t.classList.remove('activo');
+      });
+      //Desactivar los botones
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('activo');
+      });
+      //Mostrar el tab seleccionado
+      document.getElementById('tab-' + tab).classList.add('activo');
+      btn.classList.add('activo');
+    }
+  </script>
+
+</body>
+</html>

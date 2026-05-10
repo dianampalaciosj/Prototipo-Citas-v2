@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Análisis IA Administrativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío - Datos simulados
+  </div>
+
+  <!-- Cabecera verde-->
+
+  <div class="admin-header">
+    <div class="admin-header-logo">
+      <div class="admin-header-logo-icon">🏥</div>
+      <div>
+        <strong>SaludCitas — Panel Administrativo</strong>
+        <span>Laura Rodríguez · Administradora</span>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <a href="admin.html" class="admin-tab">
+        📊 Dashboard
+      </a>
+      <a href="admin.html" class="admin-tab">
+        📅 Todas las Citas
+      </a>
+      <a href="admin.html" class="admin-tab">
+        👥 Gestionar Citas
+      </a>
+      <a href="ia-admin.html" class="admin-tab activo">
+        🤖 Análisis IA
+      </a>
+    </div>
+
+    <div class="admin-header-user">
+      <span>Laura Rodríguez</span>
+      <a href="index.html">
+        <button class="btn btn-outline btn-sm">↩ Salir</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTENIDO-->
+
+  <div style="padding:28px 32px; max-width:1200px;">
+
+    <div class="page-header">
+      <h2>🤖 Análisis de Riesgo de Ausencias — IA</h2>
+      <p>Motor de predicción inteligente · Modelo de clasificación predictiva</p>
+    </div>
+
+    <!-- Bloque IA-->
+
+    <div class="ia-admin-bloque" style="margin-bottom:24px;">
+      <div class="ia-admin-titulo">
+        📈 Sistema de Predicción Inteligente
+      </div>
+      <p style="font-size:12px; opacity:0.85; margin-bottom:14px;">
+        El motor de IA analiza patrones históricos, tasas de asistencia
+        y comportamiento de pacientes para predecir posibles ausencias y
+        optimizar la gestión de citas.
+      </p>
+      <div class="ia-admin-stats">
+        <div class="ia-admin-stat">
+          <div class="stat-label">Probabilidad de ausencias hoy</div>
+          <div class="stat-valor">15%</div>
+          <div class="stat-sub">Basado en historial de pacientes</div>
+        </div>
+        <div class="ia-admin-stat">
+          <div class="stat-label">Horario óptimo sugerido</div>
+          <div class="stat-valor">09:00 – 11:00</div>
+          <div class="stat-sub">Mayor tasa de asistencia</div>
+        </div>
+        <div class="ia-admin-stat">
+          <div class="stat-label">Capacidad disponible</div>
+          <div class="stat-valor">68%</div>
+          <div class="stat-sub">Optimización recomendada</div>
+        </div>
+      </div>
+    </div>
+
+    <!--Métricas-->
+
+    <div class="metric-grid">
+      <div class="metric-card mc-verde">
+        <div class="mc-label">Riesgo bajo</div>
+        <div class="mc-valor" style="color:var(--verde)">12</div>
+        <div class="mc-sub">Pacientes con menos del 30%</div>
+      </div>
+      <div class="metric-card mc-naranja">
+        <div class="mc-label">Riesgo medio</div>
+        <div class="mc-valor" style="color:var(--naranja)">4</div>
+        <div class="mc-sub">Pacientes entre 30% y 60%</div>
+      </div>
+      <div class="metric-card mc-rojo">
+        <div class="mc-label">Riesgo alto</div>
+        <div class="mc-valor" style="color:var(--rojo)">2</div>
+        <div class="mc-sub">Pacientes con más del 60%</div>
+      </div>
+      <div class="metric-card" style="border-left:3px solid var(--verde-admin);">
+        <div class="mc-label">Precisión del modelo</div>
+        <div class="mc-valor" style="color:var(--verde-admin)">84%</div>
+        <div class="mc-sub">Validación simulada</div>
+      </div>
+    </div>
+
+    <!-- Análisis por paciente-->
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>Análisis por paciente — 12/05/2026</h3>
+        <span class="badge badge-azul">ML · Clasificación predictiva</span>
+      </div>
+
+      <div style="padding:16px 20px;">
+
+        <!-- Paciente 1 Alto riesgo-->
+
+        <div class="ia-prediccion-card" style="border-left:3px solid var(--rojo);">
+          <div class="ia-pred-top">
+            <div>
+              <div class="ia-pred-nombre">María López</div>
+              <div class="ia-pred-cita">
+                12/05 · 8:00 AM · Medicina General · Dr. García
+              </div>
+            </div>
+            <span class="badge badge-rojo">ALTO — 78%</span>
+          </div>
+          <div class="riesgo-barra">
+            <div class="riesgo-fill fill-rojo" style="width:78%;"></div>
+          </div>
+          <div style="
+            background:var(--rojo-claro);
+            border-radius:8px;
+            padding:10px 12px;
+            margin-top:10px;
+            font-size:12px;
+            color:var(--rojo);
+          ">
+            <strong>Recomendación de la IA:</strong><br>
+            ✓ Acción sugerida: Contactar al paciente para confirmar asistencia<br>
+            ✓ Horario alternativo recomendado: 09:00 o 11:00<br>
+            ✓ Motivo: Historial de 3 ausencias en horarios similares
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <a href="admin.html">
+              <button class="btn btn-admin btn-sm"> Reasignar cita</button>
+            </a>
+            <button class="btn btn-outline btn-sm">📞 Contactar paciente</button>
+          </div>
+        </div>
+
+        <!-- Paciente 2  bajo  -->
+        <div class="ia-prediccion-card" style="border-left:3px solid var(--naranja);">
+          <div class="ia-pred-top">
+            <div>
+              <div class="ia-pred-nombre">Raul Perea</div>
+              <div class="ia-pred-cita">
+                15/05 · 9:00 AM · Medicina General · Dr. García
+              </div>
+            </div>
+            <span class="badge badge-verde">BAJO — 18%</span>
+          </div>
+          <div class="riesgo-barra">
+            <div class="riesgo-fill fill-verde" style="width:18%;"></div>
+          </div>
+          <div class="ia-pred-accion">
+            ✅ Sin acción requerida. Recordatorio automático programado para 24h antes.
+          </div>
+        </div>
+
+        <!-- Paciente 3Alto riesgo -->
+
+        <div class="ia-prediccion-card" style="border-left:3px solid var(--rojo);">
+          <div class="ia-pred-top">
+            <div>
+              <div class="ia-pred-nombre">Pedro Morales</div>
+              <div class="ia-pred-cita">
+                12/05 · 2:00 PM · Medicina General · Dr. García
+              </div>
+            </div>
+            <span class="badge badge-rojo">ALTO — 81%</span>
+          </div>
+          <div class="riesgo-barra">
+            <div class="riesgo-fill fill-rojo" style="width:81%;"></div>
+          </div>
+          <div style="
+            background:var(--rojo-claro);
+            border-radius:8px;
+            padding:10px 12px;
+            margin-top:10px;
+            font-size:12px;
+            color:var(--rojo);
+          ">
+            <strong>Recomendación de la IA:</strong><br>
+            ✓ Acción sugerida: Llamada telefónica urgente<br>
+            ✓ Horario alternativo recomendado: 09:00 o 11:00<br>
+            ✓ Motivo: Zona rural con dificultad de acceso en horario tarde
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <a href="admin.html">
+              <button class="btn btn-admin btn-sm"> Reasignar cita</button>
+            </a>
+            <button class="btn btn-outline btn-sm">📞 Contactar paciente</button>
+          </div>
+        </div>
+
+        <!-- Paciente 4 Bajo -->
+        <div class="ia-prediccion-card" style="border-left:3px solid var(--verde);">
+          <div class="ia-pred-top">
+            <div>
+              <div class="ia-pred-nombre">Carlos Ruiz</div>
+              <div class="ia-pred-cita">
+                13/05 · 10:00 AM · Odontología · Dra. Ospina
+              </div>
+            </div>
+            <span class="badge badge-verde">BAJO — 15%</span>
+          </div>
+          <div class="riesgo-barra">
+            <div class="riesgo-fill fill-verde" style="width:15%;"></div>
+          </div>
+          <div class="ia-pred-accion">
+            ✅ Sin acción requerida. Solo recordatorio estándar 24h antes.
+          </div>
+        </div>
+
+        <!-- Paciente 5 Bajo -->
+        <div class="ia-prediccion-card" style="border-left:3px solid var(--verde);">
+          <div class="ia-pred-top">
+            <div>
+              <div class="ia-pred-nombre">Lucía Herrera</div>
+              <div class="ia-pred-cita">
+                13/05 · 11:00 AM · Pediatría · Dr. López
+              </div>
+            </div>
+            <span class="badge badge-verde">BAJO — 8%</span>
+          </div>
+          <div class="riesgo-barra">
+            <div class="riesgo-fill fill-verde" style="width:8%;"></div>
+          </div>
+          <div class="ia-pred-accion">
+            ✅ Sin acción requerida. Solo recordatorio estándar 24h antes.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Variables del modelo -->
+
+    <div class="section-card">
+      <div class="section-card-header">
+        <h3>Variables que analiza el modelo</h3>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; padding:20px;">
+        <div style="background:var(--gris-fondo); border:1px solid var(--gris-borde); border-radius:8px; padding:14px;">
+          <div style="font-size:11px; color:var(--gris-texto); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;">📋 Historial</div>
+          <div style="font-size:13px;">Inasistencias anteriores, citas canceladas y patrón de asistencia</div>
+        </div>
+        <div style="background:var(--gris-fondo); border:1px solid var(--gris-borde); border-radius:8px; padding:14px;">
+          <div style="font-size:11px; color:var(--gris-texto); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;">📍 Ubicación</div>
+          <div style="font-size:13px;">Distancia al centro de salud, zona rural o urbana</div>
+        </div>
+        <div style="background:var(--gris-fondo); border:1px solid var(--gris-borde); border-radius:8px; padding:14px;">
+          <div style="font-size:11px; color:var(--gris-texto); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;">🕐 Tiempo</div>
+          <div style="font-size:13px;">Día, hora y anticipación con que se agendó la cita</div>
+        </div>
+        <div style="background:var(--gris-fondo); border:1px solid var(--gris-borde); border-radius:8px; padding:14px;">
+          <div style="font-size:11px; color:var(--gris-texto); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;">✅ Confirmación</div>
+          <div style="font-size:13px;">Si el paciente confirmó vía WhatsApp o SMS previamente</div>
+        </div>
+      </div>
+    </div>
+
+    <!--Nota ética-->
+
+    <div class="etica-box">
+      <strong>⚖️ Consideraciones éticas del Módulo IA</strong>
+      Las predicciones son <em>orientativas y de apoyo</em>.
+      La decisión final siempre la toma el personal administrativo y médico.
+      El sistema garantiza:<br><br>
+      <strong> · Privacidad:</strong> los datos del paciente no son compartidos con terceros.<br>
+      <strong> · Transparencia:</strong> el modelo explica los factores que influyen en cada predicción.<br>
+      <strong> · Supervisión humana:</strong> ninguna acción es automatizada sin revisión del personal.<br><br>
+      Alineado con los principios IEEE de ética en IA y la Ley 1581 de 2012.
+    </div>
+
+    <div style="margin-top:8px; display:flex; gap:10px;">
+      <a href="admin.html">
+        <button class="btn btn-outline">← Volver al panel</button>
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>

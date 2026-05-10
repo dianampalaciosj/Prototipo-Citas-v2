@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Solicitar Cita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--Banner-->
+  <div class="proto-banner">
+    Sistema de Gestión de Citas · Puerto Berrío - Datos simulados
+  </div>
+
+  <div class="app-layout">
+
+    <!--Barra lateral-->
+
+    <nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">🏥</div>
+    <div class="sidebar-logo-text">
+      <strong>SaludCitas</strong>
+      <span>Puerto Berrío</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <a href="dashboard.html" class="nav-item">
+      <span>📊</span> Inicio
+    </a>
+    <a href="solicitar-cita.html" class="nav-item">
+      <span>➕</span> Solicitar cita
+    </a>
+    <a href="notificaciones.html" class="nav-item">
+      <span>🔔</span> Notificaciones
+      <span class="nav-badge">2</span>
+    </a>
+    <a href="perfil.html" class="nav-item">
+      <span>👤</span> Mi perfil
+    </a>
+    <div class="nav-label">Mi salud</div>
+    <a href="panel-IA.html" class="nav-item">
+      <span>🤖</span> IA
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">RP</div>
+    <div class="user-info">
+      <strong>Raul Perea</strong>
+      <span>Paciente</span>
+    </div>
+    <a href="index.html">
+      <button class="btn-salir" title="Cerrar sesión">↩ Salir</button>
+    </a>
+  </div>
+</nav>
+
+    <!--CONTENIDO-->
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h2>Solicitar nueva cita 📋</h2>
+        <p>Complete el formulario para asignar su cita médica</p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Datos de la cita</h3>
+        </div>
+
+      <!--Barra de progreso-->
+
+        <div class="progress-bar">
+          <div class="progress-step activo">
+            <div class="progress-step-num">1</div>
+            <div class="progress-step-label">Datos personales</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step">
+            <div class="progress-step-num">2</div>
+            <div class="progress-step-label">Selección de hora</div>
+          </div>
+          <div class="progress-line"></div>
+          <div class="progress-step">
+            <div class="progress-step-num">3</div>
+            <div class="progress-step-label">Confirmación</div>
+          </div>
+        </div>
+
+        <!--Formulario-->
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Tipo de consulta</label>
+            <select id="tipo-consulta">
+              <option value="">Selecciona la especialidad</option>
+              <option>Medicina general</option>
+              <option>Odontología</option>
+              <option>Ortopedia</option>
+              <option>Pediatría</option>
+              <option>Ginecología</option>
+              <option>Cardiología</option>
+              <option>Urgencias</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Médico disponible</label>
+            <select id="medico">
+              <option value="">Selecciona el médico</option>
+              <option>Dr. García — Medicina General</option>
+              <option>Dra. Ospina — Odontología</option>
+              <option>Dra. Murillo — Ortopedia</option>
+              <option>Dr. López — Pediatría</option>
+              <option>Dr. Palacios — Ginecología</option>
+              <option>Dra. Torres — Cardiología</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha preferida</label>
+            <input type="date" id="fecha" value="2026-05-15">
+          </div>
+
+          <div class="form-group">
+            <label>Hora disponible</label>
+            <select id="hora">
+              <option value="">Selecciona la hora</option>
+              <option selected>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tipo de paciente</label>
+            <select>
+              <option>Regular</option>
+              <option>Urgente</option>
+              <option>Prioritario (adulto mayor)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Canal de notificación</label>
+            <select>
+              <option>WhatsApp + SMS</option>
+              <option>Solo SMS</option>
+              <option>Solo Email</option>
+            </select>
+          </div>
+
+          <div class="form-group span2">
+            <label>Motivo de la consulta</label>
+            <textarea
+              id="motivo"
+              placeholder="Describa brevemente el motivo de su consulta...">
+            </textarea>
+          </div>
+
+        </div>
+
+      <!--Aviso módulo IA-->
+        <div class="ia-aviso">
+          <div class="ia-icono">🤖</div>
+          <div class="ia-texto">
+            <strong>Asistente Inteligencia Artificial</strong>
+            <p>
+              Analizando su historial de asistencia...<br>
+              <strong>Prioridad detectada: BAJA · Riesgo de inasistencia: 18%</strong><br>
+              Recomendación automática del sistema: horario sugerido <strong>9:00 AM</strong>
+              (mayor tasa de asistencia registrada).
+              <a href="panel-IA.html" style="color:var(--azul);">
+                Ver análisis completo
+              </a>
+            </p>
+          </div>
+        </div>
+
+       <!--Mensaje de error-->
+
+        <div id="error-form" style="
+          display:none;
+          margin: 0 20px 12px;
+          background: var(--rojo-claro);
+          color: var(--rojo);
+          padding: 10px 14px;
+          border-radius: 8px;
+          font-size: 12px;
+          border: 1px solid var(--rojo);
+        ">
+          ⚠️ Por favor completa todos los campos antes de confirmar.
+        </div>
+
+      <!--Botones-->
+
+        <div style="padding:16px 20px; display:flex; gap:10px; border-top:1px solid var(--gris-borde);">
+          <button class="btn btn-azul" onclick="validarFormulario()">
+            ✅ Confirmar solicitud
+          </button>
+          <a href="dashboard.html">
+            <button class="btn btn-outline">Cancelar</button>
+          </a>
+        </div>
+
+      </div>
+
+    <!--Flujo del sistema-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>¿Cómo funciona el sistema?</h3>
+        </div>
+        <div style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--azul);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">1</div>
+            <div>
+              <strong style="font-size:13px;">Usuario llena el formulario</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">Selecciona especialidad, médico y fecha desde la interfaz web</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--azul);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">2</div>
+            <div>
+              <strong style="font-size:13px;">El Backend procesa la solicitud</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">Django/Laravel valida los datos y verifica la disponibilidad del médico</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--azul);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">3</div>
+            <div>
+              <strong style="font-size:13px;">Consulta a la Base de Datos</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">MySQL verifica la agenda del médico y disponibilidad de horarios</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--azul);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">4</div>
+            <div>
+              <strong style="font-size:13px;">Módulo IA analiza el riesgo</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">El modelo predictivo calcula la probabilidad de inasistencia del paciente</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--azul);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">5</div>
+            <div>
+              <strong style="font-size:13px;">Se asigna la cita</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">El sistema registra la cita y genera un código único de seguimiento</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div style="width:26px;height:26px;border-radius:50%;background:var(--verde);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">6</div>
+            <div>
+              <strong style="font-size:13px;">Notificación enviada al paciente</strong>
+              <p style="font-size:12px;color:var(--gris-texto);margin-top:2px;">Se envía confirmación por SMS, WhatsApp y correo electrónico automáticamente</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function validarFormulario() {
+      var tipo = document.getElementById('tipo-consulta').value;
+      var medico = document.getElementById('medico').value;
+      var fecha = document.getElementById('fecha').value;
+      var hora = document.getElementById('hora').value;
+      var motivo = document.getElementById('motivo').value.trim();
+      var errorForm = document.getElementById('error-form');
+
+      if (tipo === '' || medico === '' || fecha === '' || hora === '' || motivo === '') {
+        errorForm.style.display = 'block';
+        return;
+      }
+
+      errorForm.style.display = 'none';
+      window.location.href = 'confirmacion.html';
+    }
+  </script>
+
+</body>
+</html>

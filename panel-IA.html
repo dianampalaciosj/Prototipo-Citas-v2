@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludCitas — Mi Análisis IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="proto-banner">
+    ⚙️ Prototipo de bajo nivel · Sistema de Gestión de Citas · Puerto Berrío · Datos simulados
+  </div>
+
+  <div class="app-layout">
+
+    <!-- Barra lateral-->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-icon">🏥</div>
+        <div class="sidebar-logo-text">
+          <strong>SaludCitas</strong>
+          <span>Puerto Berrío</span>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-label">Principal</div>
+        <a href="dashboard.html" class="nav-item">
+          <span>📊</span> Inicio
+        </a>
+        <a href="solicitar-cita.html" class="nav-item">
+          <span>➕</span> Solicitar cita
+        </a>
+        <a href="notificaciones.html" class="nav-item">
+          <span>🔔</span> Notificaciones
+          <span class="nav-badge">2</span>
+        </a>
+        <a href="perfil.html" class="nav-item">
+          <span>👤</span> Mi perfil
+        </a>
+        <div class="nav-label">Mi salud</div>
+        <a href="panel-IA.html" class="nav-item activo">
+          <span>🤖</span> IA
+        </a>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">RP</div>
+        <div class="user-info">
+          <strong>Raul Perea</strong>
+          <span>Paciente</span>
+        </div>
+        <a href="index.html">
+          <button class="btn-salir" title="Cerrar sesión"> ↩ Salir </button>
+        </a>
+      </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+
+    <main class="main-content">
+
+      <div class="page-header">
+        <h2>🤖 Mi análisis de IA</h2>
+        <p>El sistema analizó tu historial y calculó tu perfil de asistencia</p>
+      </div>
+
+      <!--Tarjeta principal del paciente -->
+
+      <div class="ia-dashboard-card" style="margin-bottom:24px;">
+        <div class="ia-dashboard-icono">🤖</div>
+        <div class="ia-dashboard-info">
+          <strong>Asistente Inteligencia Artificial</strong>
+          <p>Análisis basado en tu historial de citas en el Centro de Salud Municipal de Puerto Berrío.</p>
+          <p style="margin-top:4px;">Tu próxima cita: <strong>15 de mayo · 9:00 AM · Dr. García</strong></p>
+        </div>
+        <div class="ia-dashboard-stat">
+          <span class="stat-num">18%</span>
+          <span class="stat-label">Tu riesgo</span>
+        </div>
+      </div>
+
+      <!--Análisis de cita-->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Análisis de tu próxima cita</h3>
+          <span class="badge badge-verde">Riesgo bajo</span>
+        </div>
+        <div style="padding:20px;">
+
+          <div class="ia-prediccion-card" style="border-left:3px solid var(--verde);">
+            <div class="ia-pred-top">
+              <div>
+                <div class="ia-pred-nombre">Raul Perea</div>
+                <div class="ia-pred-cita">
+                  15/05/2026 · 9:00 AM · Medicina General · Dr. García
+                </div>
+              </div>
+              <span class="badge badge-verde">BAJO — 18%</span>
+            </div>
+            <div class="riesgo-barra">
+              <div class="riesgo-fill fill-verde" style="width:18%;"></div>
+            </div>
+            <div class="ia-pred-accion">
+              ✅ Probabilidad de asistencia alta. Se enviará un recordatorio estándar 24h antes.
+            </div>
+          </div>
+
+          <!-- Recomendaciones personales-->
+
+          <div style="
+            background: var(--azul-claro);
+            border: 1px solid var(--azul-medio);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 16px;
+          ">
+            <div style="font-size:13px; font-weight:600; color:var(--azul); margin-bottom:10px;">
+              🤖 Recomendaciones del Asistente IA para tu cita
+            </div>
+            <div style="font-size:12px; color:#4a5568; display:flex; flex-direction:column; gap:6px;">
+              <span>✓ Llega <strong>20 minutos antes</strong> de tu cita</span>
+              <span>✓ No olvides tu <strong>documento de identidad</strong></span>
+              <span>✓ Trae exámenes o historiales médicos previos si los tienes</span>
+              <span>✓ El horario <strong>9:00 AM</strong> tiene la mayor tasa de atención del día</span>
+              <span>✓ Si no puedes asistir, cancela con al menos <strong>2 horas de anticipación</strong></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- historial de asistencia -->
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Mi historial de asistencia</h3>
+        </div>
+        <div style="padding:20px;">
+          <div class="metric-grid" style="margin-bottom:16px;">
+            <div class="metric-card mc-verde">
+              <div class="mc-label">Asistidas</div>
+              <div class="mc-valor" style="color:var(--verde)">8</div>
+              <div class="mc-sub">Citas completadas</div>
+            </div>
+            <div class="metric-card mc-rojo">
+              <div class="mc-label">Canceladas</div>
+              <div class="mc-valor" style="color:var(--rojo)">1</div>
+              <div class="mc-sub">Este año</div>
+            </div>
+            <div class="metric-card mc-azul">
+              <div class="mc-label">Tasa de asistencia</div>
+              <div class="mc-valor" style="color:var(--azul)">89%</div>
+              <div class="mc-sub">Muy buena</div>
+            </div>
+          </div>
+
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Especialidad</th>
+                <th>Médico</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>15/04/2026</td>
+                <td>Medicina general</td>
+                <td>Dr. García</td>
+                <td><span class="badge badge-gris">Completada</span></td>
+              </tr>
+              <tr>
+                <td>02/03/2026</td>
+                <td>Odontología</td>
+                <td>Dra. Ospina</td>
+                <td><span class="badge badge-gris">Completada</span></td>
+              </tr>
+              <tr>
+                <td>10/01/2026</td>
+                <td>Pediatría</td>
+                <td>Dr. López</td>
+                <td><span class="badge badge-rojo">Cancelada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!--Nota ética paciente-->
+
+      <div class="etica-box">
+        <strong>🔒 ¿Cómo usa el sistema tu información?</strong>
+        El módulo de IA analiza únicamente tu historial de citas para
+        ayudarte a elegir el mejor horario y recordarte tu cita a tiempo.
+        Tus datos son privados, no se comparten con terceros y están
+        protegidos bajo la Ley 1581 de 2012 de protección de datos
+        personales de Colombia. Tú siempre tienes el control de tu información.
+      </div>
+
+      <div style="margin-top:8px; display:flex; gap:10px;">
+        <a href="dashboard.html">
+          <button class="btn btn-outline">← Volver al inicio</button>
+        </a>
+        <a href="SolicitarCita.html">
+          <button class="btn btn-azul">Solicitar nueva cita →</button>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
